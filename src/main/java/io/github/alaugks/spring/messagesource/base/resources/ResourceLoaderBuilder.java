@@ -112,8 +112,8 @@ public final class ResourceLoaderBuilder {
 	 */
 	public List<TransFileInterface> getTranslationFiles() {
 		try {
-			List<TransFileInterface> files = new ArrayList<>();
 			Resource[] resources = this.getResources(this.locationPatterns);
+			List<TransFileInterface> files = new ArrayList<>(resources.length);
 			for (Resource resource : resources) {
 				if (this.isFileExtensionSupported(resource)) {
 					TransFile translationFile = this.resolveTranslationFile(resource);
